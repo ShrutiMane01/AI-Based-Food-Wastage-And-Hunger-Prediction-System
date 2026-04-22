@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeroHunger | Start Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <main class="landing-compact-page">
+      <section class="landing-topbar landing-topbar-premium fade-in">
+        <div class="landing-topbar-copy">
+          <span class="landing-topline">Zero Hunger Mission</span>
+          <p>Choose your role and continue.</p>
+        </div>
+
+        <div class="logo landing-logo">
+          <span class="logo-mark">ZH</span>
+          <span class="logo-text">ZeroHunger</span>
+        </div>
+      </section>
+
+      <section class="landing-compact-hero fade-in">
+        <div class="landing-compact-copy">
+          <span class="landing-kicker">Main Portal</span>
+          <span class="landing-compact-badge">Food rescue network</span>
+          <h1>Food rescue starts here.</h1>
+          <p>Select your role and enter your location.</p>
+
+          <div class="landing-compact-highlight">
+            <strong>Three roles. One system.</strong>
+            <span>Donate, review, or pick up.</span>
+          </div>
+
+          <div class="landing-compact-media">
+            <img src="../assets/images/landing-hero.jpg" alt="Children receiving donated food" class="page-photo">
+          </div>
+
+          <div class="landing-compact-points">
+            <div class="landing-compact-point compact-donor">
+              <strong>Donors</strong>
+              <span>Share available food quickly.</span>
+            </div>
+            <div class="landing-compact-point compact-ngo">
+              <strong>NGOs</strong>
+              <span>Review and accept active donations.</span>
+            </div>
+            <div class="landing-compact-point compact-volunteer">
+              <strong>Volunteers</strong>
+              <span>Support pickup and delivery.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="landing-premium-stage">
+          <div class="landing-orbit">
+            <div class="landing-orbit-core">
+              <span>ZH</span>
+              <strong>ZeroHunger</strong>
+            </div>
+            <button type="button" class="landing-orbit-node orbit-donor" onclick="openRoleLogin('donor')">Donor</button>
+            <button type="button" class="landing-orbit-node orbit-ngo" onclick="openRoleLogin('ngo')">NGO</button>
+            <button type="button" class="landing-orbit-node orbit-volunteer" onclick="openRoleLogin('volunteer')">Volunteer</button>
+          </div>
+
+          <div class="landing-stage-note">
+            <strong>Tap a role to continue</strong>
+            <span>Location is required before login.</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="roleLoginModal" class="thank-you-modal role-login-modal" aria-hidden="true">
+    <div class="thank-you-card role-login-card">
+      <button type="button" class="thank-you-close role-login-close" aria-label="Close login popup">&times;</button>
+      <span class="thank-you-kicker">Role Access</span>
+      <h2 id="roleLoginTitle">Continue</h2>
+      <p>Enter your location to continue.</p>
+
+      <form id="roleLoginForm" class="role-login-form">
+        <div class="form-row">
+          <label for="addressLineInput">Address Line</label>
+          <input id="addressLineInput" type="text" placeholder="House no., street, landmark..." required>
+        </div>
+        <div class="role-login-row">
+          <div class="form-row">
+            <label for="talukaInput">Taluka</label>
+            <input id="talukaInput" type="text" placeholder="Enter your taluka" required>
+          </div>
+          <div class="form-row">
+            <label for="districtInput">District</label>
+            <input id="districtInput" type="text" placeholder="Enter your district" required>
+          </div>
+        </div>
+        <p id="roleLoginMessage" class="form-message"></p>
+        <button type="submit" class="btn btn-primary">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../JS/app.js"></script>
+  <script>
+    (function () {
+      const modal = document.getElementById("roleLoginModal");
+      const closeButton = document.querySelector(".role-login-close");
+      const form = document.getElementById("roleLoginForm");
+      const title = document.getElementById("roleLoginTitle");
+      const addressLineInput = document.getElementById("addressLineInput");
+      const talukaInput = document.getElementById("talukaInput");
+      const districtInput = document.getElementById("districtInput");
+      const message = document.getElementById("roleLoginMessage");
+      let selectedRole = "";
+
+      window.openRoleLogin = function (role) {
+        selectedRole = role;
+        title.textContent = "Continue as " + role.charAt(0).toUpperCase() + role.slice(1);
+        message.textContent = "";
+        addressLineInput.value = "";
+        talukaInput.value = "";
+        districtInput.value = "";
+        modal.classList.add("is-visible");
+        modal.setAttribute("aria-hidden", "false");
+        window.setTimeout(function () {
+          addressLineInput.focus();
+        }, 50);
+      };
+
+      function closeModal() {
+        modal.classList.remove("is-visible");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      closeButton.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const addressLine = addressLineInput.value.trim();
+        const taluka = talukaInput.value.trim();
+        const district = districtInput.value.trim();
+
+        if (!addressLine || !taluka || !district) {
+          message.textContent = "Please fill address line, taluka, and district.";
+          return;
+        }
+
+        closeModal();
+        login(selectedRole, {
+          addressLine: addressLine,
+          taluka: taluka,
+          district: district
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

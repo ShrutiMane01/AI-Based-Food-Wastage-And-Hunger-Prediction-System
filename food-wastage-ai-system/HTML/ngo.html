@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO Dashboard | ZeroHunger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <main class="ngo-dashboard-page">
+      <section class="donor-topbar fade-in">
+        <a href="./ngo-home.html" class="donor-back-link" aria-label="Back to NGO home">
+          <span class="donor-back-arrow">&larr;</span>
+          <span>Back to NGO Home</span>
+        </a>
+
+        <div class="logo donor-home-logo">
+          <span class="logo-mark">ZH</span>
+          <span class="logo-text">ZeroHunger</span>
+        </div>
+      </section>
+
+      <section class="ngo-dashboard-hero fade-in">
+        <div class="ngo-dashboard-copy">
+          <span class="ngo-kicker">NGO Dashboard</span>
+          <h1>Available donations right now.</h1>
+          <p>Review current donations and accept the right ones.</p>
+        </div>
+
+        <aside class="ngo-dashboard-aside">
+          <span class="card-topline">Live Feed</span>
+          <h2>Simple donation review</h2>
+          <p>Active donations from the last 12 hours are shown here.</p>
+          <div class="ngo-address-summary" id="ngoAddressSummary"></div>
+          <div class="page-photo-card ngo-aside-photo">
+            <img src="../assets/images/ngo-dashboard-photo.jpg" alt="Food being handed over to a recipient" class="page-photo">
+          </div>
+        </aside>
+      </section>
+
+      <section class="ngo-stats-grid" id="dashboardStats">
+        <article class="ngo-stat-card fade-in">
+          <span>Available donations</span>
+          <strong id="activeDonationCount">0</strong>
+          <p>Currently visible donations.</p>
+        </article>
+        <article class="ngo-stat-card fade-in">
+          <span>High priority</span>
+          <strong id="highPriorityCount">0</strong>
+          <p>Most urgent donations.</p>
+        </article>
+      </section>
+
+      <section class="ngo-feed-panel fade-in">
+        <div class="ngo-panel-head ngo-feed-head">
+          <div>
+            <span class="card-topline">Donation Feed</span>
+            <h2>Available donations</h2>
+          </div>
+          <p id="feedSummary">Loading donations...</p>
+        </div>
+
+        <div id="donationList" class="ngo-donation-grid"></div>
+      </section>
+
+      <section class="donation-bottom-actions fade-in">
+        <button onclick="logout()" class="btn btn-secondary donation-logout-btn">Logout</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCkfCE0X61dGzZb7-vxYWKD0QCOhiG4gU",
+      authDomain: "ai-food-wastage-system.firebaseapp.com",
+      databaseURL: "https://ai-food-wastage-system-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "ai-food-wastage-system",
+      storageBucket: "ai-food-wastage-system.firebasestorage.app",
+      messagingSenderId: "335608102718",
+      appId: "1:335608102718:web:03907a28913599d352766f"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    const list = document.getElementById("donationList");
+    const feedSummary = document.getElementById("feedSummary");
+    const activeDonationCount = document.getElementById("activeDonationCount");
+    const highPriorityCount = document.getElementById("highPriorityCount");
+    const ngoAddressSummary = document.getElementById("ngoAddressSummary");
+    const ngoLocation = getStoredNgoLocation();
+    const ngoNotificationKey = getLocationKey(ngoLocation);
+
+    renderNgoAddress();
+
+    db.ref("donations").on("value", function (snapshot) {
+      const data = snapshot.val();
+      const now = new Date();
+      const donations = [];
+
+      if (data) {
+        for (const id in data) {
+          const item = data[id];
+          const donationTime = new Date(item.time);
+
+          if (Number.isNaN(donationTime.getTime())) {
+            continue;
+          }
+
+          const ageHours = (now - donationTime) / (1000 * 60 * 60);
+
+          if (ageHours > 12 || ageHours < 0) {
+            continue;
+          }
+
+          donations.push({
+            id,
+            food: item.food || "Food donation",
+            quantity: item.quantity || "Not specified",
+            location: item.location || "Location unavailable",
+            time: donationTime,
+            status: item.status || "Pending",
+            pickedByVolunteerLabel: item.pickedByVolunteerLabel || "",
+            ageHours,
+            remainingHours: Math.max(0, 12 - ageHours),
+            priority: getPriority(ageHours),
+            recommendation: getLocationRecommendation(item.location || "")
+          });
+        }
+      }
+
+      donations.sort((a, b) => {
+        const priorityOrder = { High: 0, Medium: 1, Low: 2 };
+        if (priorityOrder[a.priority] !== priorityOrder[b.priority]) {
+          return priorityOrder[a.priority] - priorityOrder[b.priority];
+        }
+
+        const recommendationOrder = { high: 0, medium: 1, low: 2 };
+        if (recommendationOrder[a.recommendation.level] !== recommendationOrder[b.recommendation.level]) {
+          return recommendationOrder[a.recommendation.level] - recommendationOrder[b.recommendation.level];
+        }
+
+        return a.remainingHours - b.remainingHours;
+      });
+      renderDonations(donations);
+    });
+
+    function renderDonations(donations) {
+      activeDonationCount.textContent = donations.length;
+      highPriorityCount.textContent = donations.filter((item) => item.priority === "High").length;
+
+      if (!donations.length) {
+        feedSummary.textContent = "No available donations right now.";
+        list.innerHTML = '<div class="empty-state">No active donations are available at the moment.</div>';
+        return;
+      }
+
+      const urgentCount = donations.filter((item) => item.priority === "High").length;
+      const recommendedCount = donations.filter((item) => item.recommendation.level === "high").length;
+        feedSummary.textContent =
+        recommendedCount > 0
+          ? recommendedCount + " donations match your address. Recommended ones are first."
+          : urgentCount > 0
+            ? urgentCount + " urgent donations shown first."
+            : donations.length + " donations available.";
+
+      list.innerHTML = donations.map((item) => {
+        const accepted = item.status === "Accepted";
+        const picked = item.status === "Picked";
+        const statusLabel = picked ? "Picked by Volunteer" : accepted ? "Accepted" : "Pending";
+        const statusClass = picked ? "status-picked" : accepted ? "status-accepted" : "status-pending";
+        const priorityClass = item.priority.toLowerCase();
+        const recommendationClass = "recommendation-" + item.recommendation.level;
+
+        return `
+          <article class="ngo-donation-card priority-${priorityClass} fade-in">
+            <div class="ngo-card-top">
+              <div class="ngo-card-badge-stack">
+                <span class="ngo-priority-badge badge-${priorityClass}">${item.priority} Priority</span>
+                <span class="ngo-match-badge ${recommendationClass}">${item.recommendation.label}</span>
+              </div>
+              <span class="ngo-status-badge ${statusClass}">${statusLabel}</span>
+            </div>
+
+            <h3>${escapeHtml(item.food)}</h3>
+
+            <div class="ngo-card-grid">
+              <div class="ngo-card-detail">
+                <span>Quantity</span>
+                <strong>${escapeHtml(item.quantity)}</strong>
+              </div>
+              <div class="ngo-card-detail">
+                <span>Location</span>
+                <strong>${escapeHtml(item.location)}</strong>
+              </div>
+              <div class="ngo-card-detail">
+                <span>Time</span>
+                <strong>${item.time.toLocaleString()}</strong>
+              </div>
+              <div class="ngo-card-detail">
+                <span>Recommendation</span>
+                <strong>${item.recommendation.label}</strong>
+              </div>
+            </div>
+
+            <div class="ngo-insight-row">
+              <div class="ngo-insight-pill">
+                <span>Consume Within</span>
+                <strong>${formatRemainingTime(item.remainingHours)}</strong>
+              </div>
+            </div>
+
+            <div class="ngo-card-footer">
+              <p>
+                ${picked
+                  ? "This donation has already been completed in the volunteer step."
+                  : getPriorityMessage(item.priority, item.remainingHours) + " " + item.recommendation.message}
+              </p>
+              ${
+                picked
+                  ? '<button class="btn btn-secondary ngo-accept-btn" disabled>Completed</button>'
+                  : accepted
+                  ? '<button class="btn btn-secondary ngo-accept-btn" disabled>Accepted</button>'
+                  : `<button class="btn btn-primary ngo-accept-btn" onclick="acceptDonation('${item.id}')">Accept</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function acceptDonation(id) {
+      const updates = {
+        status: "Accepted"
+      };
+
+      if (ngoLocation) {
+        updates.acceptedByNgoAddress = ngoLocation;
+        updates.acceptedByNgoLabel = [ngoLocation.addressLine, ngoLocation.taluka, ngoLocation.district].filter(Boolean).join(", ");
+        updates.acceptedByNgoKey = ngoNotificationKey;
+      }
+
+      db.ref("donations/" + id).update({
+        ...updates
+      });
+    }
+
+    function getPriority(ageHours) {
+      if (ageHours >= 8) return "High";
+      if (ageHours >= 4) return "Medium";
+      return "Low";
+    }
+
+    function getLocationRecommendation(donationLocation) {
+      if (!ngoLocation) {
+        return {
+          level: "low",
+          label: "Address not set",
+          message: "Recommendation is based on urgency only."
+        };
+      }
+
+      const donationText = normalizeText(donationLocation);
+      const district = normalizeText(ngoLocation.district || "");
+      const taluka = normalizeText(ngoLocation.taluka || "");
+      const addressLine = normalizeText(ngoLocation.addressLine || "");
+
+      const districtMatch = district && donationText.includes(district);
+      const talukaMatch = taluka && donationText.includes(taluka);
+      const addressTokens = addressLine.split(" ").filter((token) => token.length >= 4);
+      const addressMatch = addressTokens.some((token) => donationText.includes(token));
+
+      if ((districtMatch && talukaMatch) || (districtMatch && addressMatch) || (talukaMatch && addressMatch)) {
+        return {
+          level: "high",
+          label: "Highly Recommended",
+          message: "This donation matches your NGO address."
+        };
+      }
+
+      if (districtMatch || talukaMatch || addressMatch) {
+        return {
+          level: "medium",
+          label: "Address Match",
+          message: "This donation partially matches your NGO address."
+        };
+      }
+
+      return {
+        level: "low",
+        label: "General Match",
+        message: "This donation is available but not a close address match."
+      };
+    }
+
+    function formatRemainingTime(hours) {
+      if (hours <= 1) {
+        return "Less than 1 hour";
+      }
+
+      if (hours < 24) {
+        return hours.toFixed(1) + " hours";
+      }
+
+      return Math.round(hours / 24) + " days";
+    }
+
+    function getPriorityMessage(priority, remainingHours) {
+      if (priority === "High") {
+        return "Collect within " + formatRemainingTime(remainingHours) + ".";
+      }
+
+      if (priority === "Medium") {
+        return "Plan pickup within " + formatRemainingTime(remainingHours) + ".";
+      }
+
+      return "Use within " + formatRemainingTime(remainingHours) + ".";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeText(value) {
+      return String(value || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function getStoredNgoLocation() {
+      try {
+        const raw = localStorage.getItem("ngoLocation");
+        return raw ? JSON.parse(raw) : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function getLocationKey(location) {
+      if (!location) {
+        return "";
+      }
+
+      return [location.addressLine, location.taluka, location.district]
+        .filter(Boolean)
+        .join("|")
+        .toLowerCase()
+        .replace(/[^a-z0-9|]/g, "-");
+    }
+
+    function renderNgoAddress() {
+      if (!ngoLocation) {
+        ngoAddressSummary.innerHTML = "<strong>NGO Address</strong><span>No saved NGO address found.</span>";
+        return;
+      }
+
+      ngoAddressSummary.innerHTML =
+        "<strong>NGO Address</strong><span>" +
+        escapeHtml([ngoLocation.addressLine, ngoLocation.taluka, ngoLocation.district].filter(Boolean).join(", ")) +
+        "</span>";
+    }
+
+    function logout() {
+      localStorage.removeItem("role");
+      window.location.href = "/HTML/index.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Home | ZeroHunger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body data-page="volunteer-home">
+  <main class="ngo-home ngo-home-refresh">
+    <section class="donor-topbar fade-in">
+      <a href="./index.html" class="donor-back-link" aria-label="Back to home">
+        <span class="donor-back-arrow">&larr;</span>
+        <span>Back to Home</span>
+      </a>
+
+      <div class="logo donor-home-logo">
+        <span class="logo-mark">ZH</span>
+        <span class="logo-text">ZeroHunger</span>
+      </div>
+    </section>
+
+    <section class="ngo-showcase fade-in">
+      <div class="ngo-showcase-copy">
+        <span class="ngo-kicker">Volunteer Dashboard Home</span>
+        <h1>Pick up matched donations.</h1>
+        <p>See accepted donations that match your address.</p>
+
+        <div class="ngo-showcase-actions">
+          <a href="./volunteer.html" class="donor-action-btn donor-action-primary">View Pickup Tasks</a>
+          <div class="donor-trust-pill">
+            <strong>Address match</strong>
+            <span>Only matched accepted donations are shown.</span>
+          </div>
+        </div>
+
+        <div class="donor-highlight-grid">
+          <article class="donor-highlight-card">
+            <span class="donor-highlight-number">01</span>
+            <strong>See matched pickup tasks</strong>
+            <p>View accepted donations for your area.</p>
+          </article>
+          <article class="donor-highlight-card">
+            <span class="donor-highlight-number">02</span>
+            <strong>Pick up on time</strong>
+            <p>Collect food before time runs out.</p>
+          </article>
+          <article class="donor-highlight-card">
+            <span class="donor-highlight-number">03</span>
+            <strong>Mark delivery progress</strong>
+            <p>Update the task after pickup.</p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="ngo-showcase-panel volunteer-showcase-panel">
+        <div class="page-photo-card page-photo-card-tall">
+          <img src="../assets/images/volunteer-home-main.jpg" alt="Volunteers packing aid and food boxes" class="page-photo">
+        </div>
+        <span class="mini-label">Volunteer Flow</span>
+        <h2>Keep accepted food moving.</h2>
+        <p>Focus on matched pickup tasks.</p>
+
+        <div class="donor-showcase-metrics">
+          <div class="donor-metric-tile">
+            <strong>Match</strong>
+            <span>Matched donations only.</span>
+          </div>
+          <div class="donor-metric-tile">
+            <strong>Collect</strong>
+            <span>Pick up the food.</span>
+          </div>
+          <div class="donor-metric-tile">
+            <strong>Deliver</strong>
+            <span>Complete the task.</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="ngo-story-grid fade-in">
+      <article class="donor-panel donor-panel-alt donor-panel-large">
+        <div class="panel-head">
+          <span class="panel-kicker">How Volunteers Help</span>
+          <h2>Your role in the pickup flow</h2>
+        </div>
+
+        <div class="benefit-list donor-benefit-grid">
+          <div class="benefit-item">
+            <span class="benefit-icon">MT</span>
+            <div>
+              <strong>Matched tasks</strong>
+              <p>See relevant accepted donations.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">PK</span>
+            <div>
+              <strong>Pickup support</strong>
+              <p>Collect the accepted food.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">TM</span>
+            <div>
+              <strong>Timely movement</strong>
+              <p>Help avoid delays.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">UP</span>
+            <div>
+              <strong>Status update</strong>
+              <p>Mark the task after pickup.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="donor-panel ngo-quick-card">
+        <div class="page-photo-card page-photo-inline">
+          <img src="../assets/images/volunteer-home-support.jpg" alt="People handing over meals outdoors" class="page-photo">
+        </div>
+        <div class="panel-head">
+          <span class="panel-kicker">Ready To Move</span>
+          <h2>Open the pickup board.</h2>
+        </div>
+        <p>See accepted donations that match your address.</p>
+        <div class="donor-quick-note">
+          <strong>Note</strong>
+          <span>Unmatched donations will not appear here.</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="donation-bottom-actions fade-in">
+      <button onclick="logout()" class="btn btn-secondary donation-logout-btn">Logout</button>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="../JS/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Food | ZeroHunger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body data-page="donor">
+  <div class="page-wrapper">
+    <main class="donation-page donation-page-refresh">
+      <section class="donor-topbar fade-in">
+        <a href="./index.html" class="donor-back-link" aria-label="Back to home">
+          <span class="donor-back-arrow">&larr;</span>
+          <span>Back to Home</span>
+        </a>
+
+        <div class="logo donor-home-logo">
+          <span class="logo-mark">ZH</span>
+          <span class="logo-text">ZeroHunger</span>
+        </div>
+      </section>
+
+      <section class="donation-stage fade-in">
+        <div class="donation-stage-copy">
+          <span class="donation-kicker">Food Donation Form</span>
+          <h1>Share food before it goes to waste.</h1>
+          <p>Enter the details and submit your donation.</p>
+
+          <div class="donation-stage-points">
+            <div class="donation-stage-point">
+              <strong>Quick to fill</strong>
+              <span>Only required details.</span>
+            </div>
+            <div class="donation-stage-point">
+              <strong>Live update</strong>
+              <span>NGOs can see it after submission.</span>
+            </div>
+            <div class="donation-stage-point">
+              <strong>Timely pickup</strong>
+              <span>Prepared time helps with priority.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="donation-stage-visual">
+          <div class="donation-visual-card">
+            <span class="mini-label">Why This Matters</span>
+            <h2>Good details help food move faster.</h2>
+            <p>Keep the form clear and simple.</p>
+
+            <div class="page-photo-card donation-photo-card">
+              <img src="../assets/images/volunteer-dashboard-photo.jpg" alt="A meal tray being handed to a family" class="page-photo">
+            </div>
+
+            <div class="donation-visual-list">
+              <div class="donation-visual-item">
+                <span class="donation-visual-icon" aria-hidden="true">1</span>
+                <div class="donation-visual-content">
+                  <strong>Enter clear details</strong>
+                  <span>Food, quantity, location, and time.</span>
+                </div>
+              </div>
+              <div class="donation-visual-item">
+                <span class="donation-visual-icon" aria-hidden="true">2</span>
+                <div class="donation-visual-content">
+                  <strong>NGO reviews the feed</strong>
+                  <span>The donation appears in the dashboard.</span>
+                </div>
+              </div>
+              <div class="donation-visual-item">
+                <span class="donation-visual-icon" aria-hidden="true">3</span>
+                <div class="donation-visual-content">
+                  <strong>Food moves faster</strong>
+                  <span>Accepted food moves to pickup.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="donation-form-shell fade-in">
+        <div class="form-card-head">
+          <span class="card-topline">Donation Details</span>
+          <h2>Share available food</h2>
+        </div>
+
+        <form id="donorForm" class="premium-donation-form donation-form-grid">
+          <div class="form-row">
+            <label for="foodType">Food Type</label>
+            <input type="text" id="foodType" placeholder="Cooked meals, bread, fruits..." required>
+          </div>
+
+          <div class="form-row">
+            <label for="quantity">Quantity</label>
+            <input type="text" id="quantity" placeholder="20 meal boxes, 15 kg..." required>
+          </div>
+
+          <div class="form-row">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="City / Area" required>
+          </div>
+
+          <div class="form-row">
+            <label for="pickupTime">Prepared Time</label>
+            <input type="datetime-local" id="pickupTime" required>
+          </div>
+
+          <div class="donation-form-submit">
+            <button type="submit" class="btn btn-primary donation-submit-btn">Submit Donation</button>
+            <p id="donorSuccessMessage" class="form-message"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="donation-bottom-actions fade-in">
+        <button onclick="logout()" class="btn btn-secondary donation-logout-btn">Logout</button>
+      </section>
+    </main>
+  </div>
+
+  <div id="thankYouModal" class="thank-you-modal" aria-hidden="true">
+    <div class="thank-you-card">
+      <button type="button" class="thank-you-close" aria-label="Close thank you popup">&times;</button>
+      <div class="thank-you-photo-frame">
+        <svg viewBox="0 0 220 220" class="thank-you-illustration" aria-hidden="true">
+          <defs>
+            <linearGradient id="kidBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dbeafe"></stop>
+              <stop offset="100%" stop-color="#dcfce7"></stop>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="220" rx="36" fill="url(#kidBg)"></rect>
+          <g class="thank-you-spark spark-one">
+            <circle cx="42" cy="44" r="8" fill="#ffffff" fill-opacity="0.85"></circle>
+            <path d="M42 29v10M42 49v10M27 44h10M47 44h10" stroke="#ffffff" stroke-width="4" stroke-linecap="round"></path>
+          </g>
+          <g class="thank-you-spark spark-two">
+            <circle cx="178" cy="52" r="7" fill="#fef3c7" fill-opacity="0.9"></circle>
+            <path d="M178 39v8M178 57v8M165 52h8M183 52h8" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"></path>
+          </g>
+          <g class="thank-you-heart heart-one">
+            <path d="M48 124c0-7 5-12 12-12 5 0 8 3 10 6 2-3 5-6 10-6 7 0 12 5 12 12 0 13-22 25-22 25s-22-12-22-25Z" fill="#fb7185"></path>
+          </g>
+          <g class="thank-you-heart heart-two">
+            <path d="M160 118c0-6 4-10 10-10 4 0 7 2 8 5 2-3 5-5 9-5 6 0 10 4 10 10 0 10-19 20-19 20s-18-10-18-20Z" fill="#f97316"></path>
+          </g>
+          <g class="thank-you-kid">
+            <circle cx="110" cy="88" r="42" fill="#f2c49b"></circle>
+            <path d="M68 84c4-26 20-44 42-44 24 0 42 17 45 43-11-10-24-15-38-15-18 0-33 7-49 16Z" fill="#2f4858"></path>
+            <circle class="kid-eye" cx="94" cy="92" r="4" fill="#2f4858"></circle>
+            <circle class="kid-eye" cx="126" cy="92" r="4" fill="#2f4858"></circle>
+            <path class="kid-smile" d="M95 112c10 10 20 10 30 0" stroke="#b45309" stroke-width="5" stroke-linecap="round" fill="none"></path>
+            <path d="M70 164c7-28 28-42 40-42 13 0 34 14 41 42" fill="#f97316"></path>
+            <path class="kid-arm kid-arm-left" d="M72 141c-12 2-18 10-19 20" stroke="#f2c49b" stroke-width="10" stroke-linecap="round" fill="none"></path>
+            <path class="kid-arm kid-arm-right" d="M149 139c12 3 18 11 19 20" stroke="#f2c49b" stroke-width="10" stroke-linecap="round" fill="none"></path>
+          </g>
+          <circle cx="62" cy="150" r="10" fill="#22c55e"></circle>
+          <circle cx="158" cy="146" r="12" fill="#2563eb"></circle>
+          <path d="M52 152h20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M158 136v20M148 146h20" stroke="#ffffff" stroke-width="4" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <span class="thank-you-kicker">Donation Submitted</span>
+      <h2>Thank you for donating</h2>
+      <p>Your donation is now visible to NGOs.</p>
+      <button type="button" class="btn btn-primary thank-you-action">Continue</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="../JS/app.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("donorForm");
+      const message = document.getElementById("donorSuccessMessage");
+      const modal = document.getElementById("thankYouModal");
+      const closeButton = modal ? modal.querySelector(".thank-you-close") : null;
+      const continueButton = modal ? modal.querySelector(".thank-you-action") : null;
+
+      function openModal() {
+        if (!modal) return;
+        const card = modal.querySelector(".thank-you-card");
+        if (card) {
+          card.classList.remove("animate-in");
+          void card.offsetWidth;
+          card.classList.add("animate-in");
+        }
+        modal.classList.add("is-visible");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove("is-visible");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      if (closeButton) {
+        closeButton.addEventListener("click", closeModal);
+      }
+
+      if (continueButton) {
+        continueButton.addEventListener("click", closeModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) {
+            closeModal();
+          }
+        });
+      }
+
+      document.addEventListener("donation:submitted", function () {
+        if (message) {
+          message.textContent = "Donation submitted successfully.";
+        }
+        openModal();
+      });
+
+      document.addEventListener("donation:submit-failed", function () {
+        if (message) {
+          message.textContent = "Something went wrong while saving the donation. Please try again.";
+        }
+      });
+
+      if (form) {
+        form.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeModal();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

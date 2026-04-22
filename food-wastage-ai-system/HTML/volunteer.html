@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Tasks | ZeroHunger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body data-page="volunteer">
+  <div class="page-wrapper">
+    <main class="ngo-dashboard-page">
+      <section class="donor-topbar fade-in">
+        <a href="./volunteer-home.html" class="donor-back-link" aria-label="Back to volunteer home">
+          <span class="donor-back-arrow">&larr;</span>
+          <span>Back to Volunteer Home</span>
+        </a>
+
+        <div class="logo donor-home-logo">
+          <span class="logo-mark">ZH</span>
+          <span class="logo-text">ZeroHunger</span>
+        </div>
+      </section>
+
+      <section class="ngo-dashboard-hero fade-in">
+        <div class="ngo-dashboard-copy">
+          <span class="ngo-kicker">Volunteer Tasks</span>
+          <h1>Accepted donations matched to your address.</h1>
+          <p>See accepted donations that match your address.</p>
+        </div>
+
+        <aside class="ngo-dashboard-aside volunteer-showcase-panel">
+          <span class="card-topline">Volunteer Match</span>
+          <h2>Pickup tasks for your area</h2>
+          <p>Only matched accepted donations are shown.</p>
+          <div class="ngo-address-summary" id="volunteerAddressSummary"></div>
+          <div class="page-photo-card ngo-aside-photo">
+            <img src="../assets/images/donor-form-photo.jpg" alt="Volunteers packing food donation boxes" class="page-photo">
+          </div>
+        </aside>
+      </section>
+
+      <section class="ngo-stats-grid">
+        <article class="ngo-stat-card fade-in">
+          <span>Accepted donations</span>
+          <strong id="volunteerTaskCount">0</strong>
+          <p>Total accepted donations.</p>
+        </article>
+        <article class="ngo-stat-card fade-in">
+          <span>Matched tasks</span>
+          <strong id="nearbyTaskCount">0</strong>
+          <p>Accepted donations for your address.</p>
+        </article>
+      </section>
+
+      <section class="ngo-feed-panel fade-in">
+        <div class="ngo-panel-head ngo-feed-head">
+          <div>
+            <span class="card-topline">Task Board</span>
+            <h2>Matched pickup tasks</h2>
+          </div>
+          <p id="taskSummary">Loading matched tasks...</p>
+        </div>
+
+        <section class="task-board volunteer-task-board" id="taskBoard"></section>
+      </section>
+
+      <section class="donation-bottom-actions fade-in">
+        <button onclick="logout()" class="btn btn-secondary donation-logout-btn">Logout</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+  <script src="../JS/app.js"></script>
+</body>
+</html>
